@@ -71,6 +71,6 @@ Consulta [rubrica.md](rubrica.md) y [ra-ce.md](ra-ce.md).
 
 ### Incremento 2 Evidencia
 
-
+![FASE GREEN](img_1.png)
 
 ### Incremento 3 Evidencia
