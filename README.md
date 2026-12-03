@@ -74,3 +74,16 @@ Consulta [rubrica.md](rubrica.md) y [ra-ce.md](ra-ce.md).
 ![FASE GREEN](img_1.png)
 
 ### Incremento 3 Evidencia
+
+![EJECUCIÓN CURL](img_2.png)
+
+Cuando curl envía una petición GET /api/info, la recibe Tomcat, el servidor web que Spring Boot arranca dentro del mismo proceso Java de la aplicación. 
+Por una parte, Tomcat entrega la petición al DispatcherServlet de Spring MVC, que busca qué método está asociado a esa ruta, en donde en este caso, encuentra el método info() 
+de HelloController gracias a la anotación @GetMapping("/api/info") y lo ejecuta.
+
+El método devuelve un Map<String, String> con las claves application y purpose, y como HelloController está anotado con @RestController, Spring MVC utiliza ese valor para 
+construir el cuerpo de la respuesta, utilizando un conversor HTTP basado en Jackson que serializa el mapa, ya que transforma sus entradas en campos de un objeto JSON y escribe esa representación como bytes.
+
+Por otra parte, Tomcat envía esos bytes al cliente en una respuesta con estado 200 OK y cabecera Content-Type: application/json.
+El mapa Java existe en la memoria del servidor, dentro de su JVM. Por la red viajan los bytes del JSON, que representan los datos del mapa. 
+Por eso curl puede mostrar la respuesta sin ejecutar Java ni conocer la clase Map. Una vez recibida la respuesta, curl termina, pero el proceso de la aplicación sigue escuchando nuevas peticiones.
