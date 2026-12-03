@@ -67,9 +67,13 @@ Consulta [rubrica.md](rubrica.md) y [ra-ce.md](ra-ce.md).
 
 ### Incremento 1 Evidencia
 
+Primero va la prueba, ya que MockMvc simula un `GET /api/info` sin arrancar Tomcat. La prueba espera un `200` y un JSON con `application` y `purpose`, pero Spring MVC todavía no tiene esa ruta y responde con un `404`.
+
 ![FASE RED](img.png)
 
 ### Incremento 2 Evidencia
+
+Luego entra en juego `HelloController`, dado que Spring MVC ya encuentra el método `info()`, que devuelve un mapa con los dos valores. El conversor lo pasa a JSON y la respuesta cumple lo que pide la prueba. Al ejecutar `./mvnw test`, pasa la prueba nueva
 
 ![FASE GREEN](img_1.png)
 
