@@ -64,3 +64,13 @@ No entregues `target/`, archivos del IDE ni capturas de toda la pantalla.
 No se permite IA generativa. Esta actividad establece la línea base necesaria para evaluar herramientas de IA de forma crítica en unidades posteriores.
 
 Consulta [rubrica.md](rubrica.md) y [ra-ce.md](ra-ce.md).
+
+### Incremento 1 Evidencia
+
+![FASE RED](img.png)
+
+### Incremento 2 Evidencia
+
+
+
+### Incremento 3 Evidencia
